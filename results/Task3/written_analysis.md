@@ -1,0 +1,9 @@
+## Experimental Results Summary
+
+- The experiments compare late vs. intermediate fusion and three fusion operations (concatenation, addition, Hadamard product) for a multimodal classifier. Overall, intermediate Hadamard fusion achieves the best trade-off between predictive performance and efficiency, while intermediate concatenation and addition mostly fail to learn meaningful representations.
+
+- In the late fusion setting, all three operations show clear training loss decreases and steadily improving validation metrics, indicating stable optimisation. Late concatenation performs strongly with a validation loss of 0.17 and an F1-score of 0.95, but it is also the heaviest model with about 8.6M parameters and the slowest training time per epoch. Late addition and Hadamard fusion are slightly worse in F1 (0.84 and 0.84), yet still clearly better than unimodal baselines, confirming that fusing modalities is beneficial.
+
+- Intermediate fusion shows a very different behaviour. For intermediate concatenation and addition, validation loss hovers around 0.69 with F1 stuck at 0.33, essentially equivalent to random guessing for a balanced binary task. Their training losses decrease, so the networks fit the training data but fail to transfer this to the validation set, suggesting that these configurations lead to optimisation difficulties or overfitting early in the network. In contrast, intermediate Hadamard fusion converges well, with a validation loss of 0.11 and an F1 score of 0.97, outperforming all late fusion models while utilising only about 2.2 million parameters and achieving the fastest epoch time.
+
+- These results suggest that fusing modalities at an intermediate stage with a multiplicative (Hadamard) interaction helps the model learn complementary features more effectively than simple concatenation or addition. For this dataset and architecture, intermediate Hadamard fusion is the most effective and efficient design choice.

@@ -1,0 +1,9 @@
+## Task 4
+
+- The goal of this experiment was to compare two intermediate fusion strategies for the RGB–text classifier: a MaxPool2d-based fusion and a strided convolution-based fusion. Both models were trained for the same number of epochs with identical optimization settings, and their training dynamics were tracked using Weights & Biases. The learning curves for both variants show a clear decrease in training and validation loss, accompanied by consistent improvements in accuracy over epochs, which confirms that the training setup is stable and the models are learning meaningful patterns.
+
+- Quantitatively, the strided convolution model outperforms the MaxPool2d model on the validation set. It achieves a lower final validation loss (0.1108 vs 0.1444) and a higher final accuracy (97.00% vs 95.67%), indicating slightly better generalization. Although the gain in accuracy is modest, the fact that both loss and accuracy favour the strided variant suggests that learning the downsampling via convolutions is more effective than using fixed pooling at the fusion stage.
+
+- The most striking difference is in computational efficiency. The MaxPool2d model requires around 192.80 seconds per epoch, while the strided convolution model needs only 50.76 seconds per epoch, resulting in a speedup of over 140 seconds per epoch. Interestingly, this efficiency improvement is achieved even though the strided model has slightly more parameters (2,266,562 vs 2,211,138), which implies that runtime is dominated by activation sizes and convolution geometry rather than parameter count alone.
+
+- Overall, the results indicate that the strided convolution fusion strategy is preferable for this task. It offers better validation performance and significantly faster training, with only a minor increase in model size. Therefore, for future experiments and potential deployment, the strided configuration appears to be the more practical and effective choice.

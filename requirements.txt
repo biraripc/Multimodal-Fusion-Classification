@@ -1,0 +1,47 @@
+# Core ML and Deep Learning
+torch==2.0.1
+torchvision==0.15.2
+numpy==1.24.3
+
+# Image Processing
+Pillow==10.0.0
+
+# Progress Bars and Utilities
+tqdm==4.65.0
+
+# Experiment Tracking
+wandb==0.15.8
+
+# Data Visualization
+matplotlib==3.7.2
+
+# Data Analysis (for notebooks)
+fiftyone==1.10.0
+
+# Development and Jupyter
+jupyter==1.0.0
+ipykernel==6.25.0
+
+# Type Hints
+typing-extensions==4.7.1
+
+# Path handling
+pathlib2==2.3.7
+
+# Collections utilities
+collections-extended==2.0.2
+
+# Math utilities
+math3d==3.3.3
+
+# Random utilities
+random2==1.0.1
+
+# OS utilities
+os-sys==2.1.4
+
+# Time utilities
+time-machine==2.12.0
+
+# Functional programming
+functools32==3.2.3
